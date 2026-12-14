@@ -74,7 +74,7 @@ It follows the [Agent Skills specification](https://agentskills.io/specification
 ### Quickest: one command (recommended)
 
 ```bash
-npx skills add EDboy-616/work-companion
+npx skills add EDboy-616/work-companion-skill
 ```
 
 Powered by [vercel-labs/skills](https://github.com/vercel-labs/skills), which detects the agents you have installed and lets you choose. Add `-g` for a global install (usable across projects); without it, it installs into the current project.
@@ -84,13 +84,13 @@ Powered by [vercel-labs/skills](https://github.com/vercel-labs/skills), which de
 macOS / Linux / Git Bash:
 
 ```bash
-git clone https://github.com/EDboy-616/work-companion.git && cd work-companion && ./install.sh
+git clone https://github.com/EDboy-616/work-companion-skill.git && cd work-companion-skill && ./install.sh
 ```
 
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/EDboy-616/work-companion.git; cd work-companion; .\install.ps1
+git clone https://github.com/EDboy-616/work-companion-skill.git; cd work-companion-skill; .\install.ps1
 ```
 
 Common flags:
@@ -106,19 +106,19 @@ Common flags:
 You can also run it remotely without cloning (the repository is public):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion-skill/main/install.sh | sh
 ```
 
 ### Claude Code plugin marketplace
 
 ```
-/plugin marketplace add EDboy-616/work-companion
-/plugin install work-companion@work-companion-marketplace
+/plugin marketplace add EDboy-616/work-companion-skill
+/plugin install work-companion-skill@work-companion-skill-marketplace
 ```
 
 ### Manual copy
 
-Copy the whole `skills/work-companion/` directory into your agent's skills directory. Global paths (`~` is your home directory):
+Copy the whole `skills/work-companion-skill/` directory into your agent's skills directory. Global paths (`~` is your home directory):
 
 **International**
 
@@ -168,7 +168,7 @@ One **fixed location unrelated to your current project**: relative to your home 
 
 ### Optional ledger CLI
 
-`skills/work-companion/scripts/ledger.py` is a single-file, standard-library-only Python 3 tool. Installing it is optional; the skill works without it. When present, it handles the mechanical parts: `query` lists open items in two sections, `list` shows everything, `add` appends, `update` changes status/reschedules/deletes, `validate` checks fields and duplicates, `due --within 3` computes the wrap-up window, and `self-test` self-checks.
+`skills/work-companion-skill/scripts/ledger.py` is a single-file, standard-library-only Python 3 tool. Installing it is optional; the skill works without it. When present, it handles the mechanical parts: `query` lists open items in two sections, `list` shows everything, `add` appends, `update` changes status/reschedules/deletes, `validate` checks fields and duplicates, `due --within 3` computes the wrap-up window, and `self-test` self-checks.
 
 It writes with file locking and atomic replacement, so two concurrent sessions don't lose entries. Install it with `--with-scripts` (`-WithScripts` on PowerShell).
 
@@ -197,21 +197,21 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) (Chinese).
 
 **Yes — a standard Agent Skill.**
 
-Agent Skills is a standard open-sourced by Anthropic in December 2025 (spec: [agentskills.io](https://agentskills.io/specification)); at its core it is "one directory + one `SKILL.md` with YAML frontmatter". This repository's `skills/work-companion/` complies fully: `name` matches the directory name, `description` is under 1024 characters, and the body depends on no single runtime.
+Agent Skills is a standard open-sourced by Anthropic in December 2025 (spec: [agentskills.io](https://agentskills.io/specification)); at its core it is "one directory + one `SKILL.md` with YAML frontmatter". This repository's `skills/work-companion-skill/` complies fully: `name` matches the directory name, `description` is under 1024 characters, and the body depends on no single runtime.
 
 If you tried it in a DeepSeek harness and saw it generate timer information on its own — that is by design: **it only schedules when you explicitly ask**, and when it does, it tells you when the timer will fire. If your run didn't ask for the exact time first, you were on a version before 0.4.1; from 0.4.1 on, a date without a time triggers one clarifying question.
 
 ## Contributing
 
-- **Discussion / questions**: open a [Discussion](https://github.com/EDboy-616/work-companion/discussions)
-- **Bugs / suggestions**: open an [Issue](https://github.com/EDboy-616/work-companion/issues) with your harness, version, and what it actually said
+- **Discussion / questions**: open a [Discussion](https://github.com/EDboy-616/work-companion-skill/discussions)
+- **Bugs / suggestions**: open an [Issue](https://github.com/EDboy-616/work-companion-skill/issues) with your harness, version, and what it actually said
 - **Code changes**: this repository has no build / lint / test commands — the thing under test is a prompt. The loop is **edit `SKILL.md` → install locally → run it by hand**; the scenario scripts are in [TESTING.md](TESTING.md). Read [CLAUDE.md](CLAUDE.md) first — it records the pitfalls this project has hit repeatedly. (Both are Chinese-only for now.)
 
 ## Repository layout
 
 ```
 assets/                  # Brand assets: self-hosted SVG (logo / light-dark banners / badges)
-skills/work-companion/
+skills/work-companion-skill/
 ├─ SKILL.md              # ★ Core: single source of truth
 ├─ test-prompts.json     # Evaluation samples (not installed)
 └─ scripts/ledger.py     # Optional ledger CLI

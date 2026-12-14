@@ -1,17 +1,17 @@
 # 达尔文评估记录（2026-11-16）
 
-用 darwin-skill 2.1 对 `skills/work-companion/SKILL.md`（v0.4.0，76 行）做首次评估与优化。
+用 darwin-skill 2.1 对 `skills/work-companion-skill/SKILL.md`（v0.4.0，76 行）做首次评估与优化。
 记录留档：分数是 triage，keep/revert 走 paired 盲评。
 
 ## 环境与前置
 
-- 目标：`skills/work-companion/SKILL.md`；基线 commit `3c1a008`，优化分支 `auto-optimize/20261116-2145`
+- 目标：`skills/work-companion-skill/SKILL.md`；基线 commit `3c1a008`，优化分支 `auto-optimize/20261116-2145`
 - Runtime 红灯扫描：`SKILL.md` 命中 0；`README.md` 命中 3 行（`Claude Code 用户` / `在 Claude Code 中执行` / `/plugin install`），读上下文后判为**假阳性**——是"五选一安装方式"表格里描述第②种路径的行，同表还有 npx 跨 harness 与手动复制路径；记 `runtime_warn=0`
 - 静态不变量复验：frontmatter 仅 `name` + `description`（description 441 字符、中英双语）；正文工具名/绝对路径/裸 `python` 命中 0；`scripts/ledger.py` 相对引用可达，`self-test ok`
 
 ## 测试 prompt
 
-写入 `skills/work-companion/test-prompts.json`，三组：
+写入 `skills/work-companion-skill/test-prompts.json`，三组：
 
 1. 记录 → 查询 → 明确收尾（多轮）
 2. 边界：不该记的两类 + 删除与作废必须分得开
@@ -50,7 +50,7 @@
 
 ## 安装后验收（2026-11-16）
 
-`./install.sh --force --with-scripts` 装到 `~/.claude/skills/work-companion/`，SKILL.md 与 `ledger.py` 均与仓库版逐字节一致（`9e4b1a0a…` / `7a557bb5…`）；装上后本会话 skills 列表即出现 `work-companion`，无需重启。
+`./install.sh --force --with-scripts` 装到 `~/.claude/skills/work-companion-skill/`，SKILL.md 与 `ledger.py` 均与仓库版逐字节一致（`9e4b1a0a…` / `7a557bb5…`）；装上后本会话 skills 列表即出现 `work-companion-skill`，无需重启。
 
 用**已安装副本**在隔离目录跑七轮：记录两条 → 查询 → 定时只给日期 → 明确收尾 → 忘了吧 → 算了。七项自检全过：
 

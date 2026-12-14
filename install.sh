@@ -2,21 +2,21 @@
 # Work Companion — 一键安装脚本（macOS / Linux / Git Bash）
 #
 # 用法：
-#   ./install.sh                          安装到 ~/.claude/skills/work-companion
-#   ./install.sh --target codex           安装到 ~/.codex/skills/work-companion
+#   ./install.sh                          安装到 ~/.claude/skills/work-companion-skill
+#   ./install.sh --target codex           安装到 ~/.codex/skills/work-companion-skill
 #   ./install.sh --target all             安装到所有已识别的 harness
 #   ./install.sh --dir /custom/skills     安装到自定义目录
 #   ./install.sh --force                  目标已存在时覆盖
 #   ./install.sh --with-scripts           同时安装可选的清单脚本（默认不装）
 #
 # 远程一键（仓库需公开，或设置 GITHUB_TOKEN）：
-#   curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion-skill/main/install.sh | sh
 
 set -eu
 
-REPO="EDboy-616/work-companion"
+REPO="EDboy-616/work-companion-skill"
 BRANCH="main"
-SKILL_NAME="work-companion"
+SKILL_NAME="work-companion-skill"
 
 TARGET="claude-code"
 FORCE=0

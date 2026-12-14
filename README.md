@@ -72,7 +72,7 @@ Work Companion 补的就是这一块：**把"我答应过要办的事"从对话�
 ### 最省事：一条命令（推荐）
 
 ```bash
-npx skills add EDboy-616/work-companion
+npx skills add EDboy-616/work-companion-skill
 ```
 
 由 [vercel-labs/skills](https://github.com/vercel-labs/skills) 提供，自动检测你装了哪些 agent 并让你选。加 `-g` 装到全局（跨项目可用），不加则装进当前项目。
@@ -82,13 +82,13 @@ npx skills add EDboy-616/work-companion
 macOS / Linux / Git Bash：
 
 ```bash
-git clone https://github.com/EDboy-616/work-companion.git && cd work-companion && ./install.sh
+git clone https://github.com/EDboy-616/work-companion-skill.git && cd work-companion-skill && ./install.sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/EDboy-616/work-companion.git; cd work-companion; .\install.ps1
+git clone https://github.com/EDboy-616/work-companion-skill.git; cd work-companion-skill; .\install.ps1
 ```
 
 常用参数：
@@ -104,19 +104,19 @@ git clone https://github.com/EDboy-616/work-companion.git; cd work-companion; .\
 也可以不 clone，直接远程跑（仓库已公开）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion-skill/main/install.sh | sh
 ```
 
 ### Claude Code 插件市场
 
 ```
-/plugin marketplace add EDboy-616/work-companion
-/plugin install work-companion@work-companion-marketplace
+/plugin marketplace add EDboy-616/work-companion-skill
+/plugin install work-companion-skill@work-companion-skill-marketplace
 ```
 
 ### 手动复制
 
-把 `skills/work-companion/` 整个目录复制到目标 agent 的 skills 目录。全局路径（`~` 为你的主目录）：
+把 `skills/work-companion-skill/` 整个目录复制到目标 agent 的 skills 目录。全局路径（`~` 为你的主目录）：
 
 **国际**
 
@@ -166,7 +166,7 @@ curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion/main/insta
 
 ### 可选清单脚本
 
-`skills/work-companion/scripts/ledger.py` 是个纯标准库的 Python 3 小工具，装不装都不影响 skill 工作。装上后可以做机械活：`query` 分两段列未结项、`list` 列全部、`add` 追加、`update` 改状态/改期/删除、`validate` 查字段与重复、`due --within 3` 算收尾窗口、`self-test` 自测。
+`skills/work-companion-skill/scripts/ledger.py` 是个纯标准库的 Python 3 小工具，装不装都不影响 skill 工作。装上后可以做机械活：`query` 分两段列未结项、`list` 列全部、`add` 追加、`update` 改状态/改期/删除、`validate` 查字段与重复、`due --within 3` 算收尾窗口、`self-test` 自测。
 
 用文件锁 + 原子替换写入，两个会话同时写不会丢条目。加 `--with-scripts`（PowerShell 用 `-WithScripts`）安装。
 
@@ -195,21 +195,21 @@ curl -fsSL https://raw.githubusercontent.com/EDboy-616/work-companion/main/insta
 
 **算，而且是标准意义上的 Agent Skill。**
 
-Agent Skills 是 Anthropic 于 2025-12 开源的标准（规范见 [agentskills.io](https://agentskills.io/specification)），核心就是「一个目录 + 一个带 YAML frontmatter 的 `SKILL.md`」。本仓库的 `skills/work-companion/` 完全符合：`name` 与目录名一致、`description` 在 1024 字符内、正文不依赖任何单一 runtime。
+Agent Skills 是 Anthropic 于 2025-12 开源的标准（规范见 [agentskills.io](https://agentskills.io/specification)），核心就是「一个目录 + 一个带 YAML frontmatter 的 `SKILL.md`」。本仓库的 `skills/work-companion-skill/` 完全符合：`name` 与目录名一致、`description` 在 1024 字符内、正文不依赖任何单一 runtime。
 
 你在 DeepSeek 的 harness 里试出它自动生成了定时信息——这符合设计：**只有你明确要求定时时它才挂**，挂上就告诉你何时会响。如果你试的那次没让它先问具体几点，说明装的是 0.4.1 之前的版本；0.4.1 起，只说日期不说时刻它会先反问一次。
 
 ## 参与
 
-- **讨论 / 提问**：开 [Discussion](https://github.com/EDboy-616/work-companion/discussions)
-- **报 bug / 提建议**：开 [Issue](https://github.com/EDboy-616/work-companion/issues)，说清你的 harness、版本号、以及它实际说了什么
+- **讨论 / 提问**：开 [Discussion](https://github.com/EDboy-616/work-companion-skill/discussions)
+- **报 bug / 提建议**：开 [Issue](https://github.com/EDboy-616/work-companion-skill/issues)，说清你的 harness、版本号、以及它实际说了什么
 - **改代码**：这个仓库没有 build / lint / test 命令——"被测对象"是一段提示词。开发循环是**改 `SKILL.md` → 装到本地 → 手动试跑**，场景剧本在 [TESTING.md](TESTING.md)。改之前请先读 [CLAUDE.md](CLAUDE.md)，那里面记着这个项目反复踩过的坑。
 
 ## 仓库结构
 
 ```
 assets/                  # 品牌资产：自托管 SVG（logo / 明暗横幅 / 徽章）
-skills/work-companion/
+skills/work-companion-skill/
 ├─ SKILL.md              # ★ 核心：唯一真相源
 ├─ test-prompts.json     # 评测样例（不会被安装）
 └─ scripts/ledger.py     # 可选清单 CLI

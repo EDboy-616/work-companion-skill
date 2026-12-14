@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""work-companion 可选清单工具。
+"""work-companion-skill 可选清单工具。
 
 它不是 skill 的依赖：没有它，SKILL.md 里的文本规则照样完整可执行。
 它只做三件事：安全地读写清单、校验五字段、算出到期窗口。
@@ -57,7 +57,7 @@ LABEL_ALIASES = {
     "提醒": "提醒历史",
     "提醒历史": "提醒历史",
 }
-DEFAULT_LEDGER = Path.home() / "work-companion" / "commitments.md"
+DEFAULT_LEDGER = Path.home() / "work-companion-skill" / "commitments.md"
 
 LABEL_RE = re.compile(r"(内容|记录日|记录|到期日|到期|提醒历史|提醒|状态)\s*[：:]")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -672,7 +672,7 @@ def run_cli(ledger_path: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def cmd_self_test(args: argparse.Namespace) -> int:
-    with tempfile.TemporaryDirectory(prefix="work-companion-selftest-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="work-companion-skill-selftest-") as tmp:
         ledger_path = Path(tmp) / "commitments.md"
 
         first = run_cli(ledger_path, "add", "--content", "周五交方案", "--due", "2026-11-20")
@@ -746,7 +746,7 @@ def cmd_self_test(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="work-companion 可选清单工具：安全读写、校验与到期筛选。",
+        description="work-companion-skill 可选清单工具：安全读写、校验与到期筛选。",
     )
     parser.add_argument(
         "--file",

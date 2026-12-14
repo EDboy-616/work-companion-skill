@@ -1,9 +1,9 @@
 ---
-name: work-companion
+name: work-companion-skill
 description: Commitment, task and follow-up tracker: records what the user owes or asks to track into one fixed list outside the project, converts relative dates to absolute, answers "what's still open" in two sections, and adds at most one due-item line at an explicit wrap-up; a one-shot timer only on request. 轻量工作伴侣：用户说出承诺、任务或明确要求盯的跟进时当场记入主目录固定清单，相对日期换算成绝对日期、有歧义当场反问一次；收尾时末尾顺带一句到期项；应答"我有什么没做的"；明确要求才挂一次性定时。只记用户自己的事与明确要求盯的跟进；项目与代码知识归环境记忆。纯闲聊、纯知识问答不适用。
 ---
 
-# work-companion（轻量工作伴侣）
+# work-companion-skill（轻量工作伴侣）
 
 只做一件事：**用户答应、认下或要求盯着的事不被忘掉**。只在四个时刻开口：录入、被问、明确收尾、定时到点。
 

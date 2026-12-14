@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **不是应用，是 skill 的分发仓库。** 没有构建、没有 lint、没有测试套件——核心"源码"是一个 markdown 文件，另有一个可选的 Python 脚本。
 
-仓库的核心产品是 `skills/work-companion/SKILL.md`：一段在对话中被注入的指令文本。`skills/work-companion/scripts/ledger.py` 是可选增强，不是运行前提。其余一切都是分发外壳（插件清单、安装脚本、文档）。所以改动分三类，别混着改：
+仓库的核心产品是 `skills/work-companion-skill/SKILL.md`：一段在对话中被注入的指令文本。`skills/work-companion-skill/scripts/ledger.py` 是可选增强，不是运行前提。其余一切都是分发外壳（插件清单、安装脚本、文档）。所以改动分三类，别混着改：
 
 - **改核心能力**（记录什么、触发动作、状态、措辞、硬约束）→ 动 `SKILL.md`
 - **改可选增强**（清单查询/读写/校验 CLI）→ 动 `scripts/ledger.py`，并确认 SKILL.md 的无脚本路径仍成立
@@ -16,10 +16,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 没有 build / test / lint 命令。开发循环是：**改 SKILL.md → 装到本地 harness → 手动试跑**。
 
-安装到本机（`install.sh` 会**优先**使用脚本同目录下的 `skills/work-companion/SKILL.md`，找不到才走网络）：
+安装到本机（`install.sh` 会**优先**使用脚本同目录下的 `skills/work-companion-skill/SKILL.md`，找不到才走网络）：
 
 ```bash
-./install.sh                      # → ~/.claude/skills/work-companion/
+./install.sh                      # → ~/.claude/skills/work-companion-skill/
 ./install.sh --target all         # 装到本机已存在的 harness（0.5.0 起）
 ./install.sh --dir /custom/skills # → 自定义目录
 ./install.sh --force              # 目标已存在时覆盖
@@ -42,7 +42,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 单一源文件 + 多路分发
 
-`skills/work-companion/SKILL.md` 是唯一真相；`scripts/ledger.py` 只是它的可选实现，不能反过来成为能力来源。五条分发路径全部以 SKILL.md 为终点：
+`skills/work-companion-skill/SKILL.md` 是唯一真相；`scripts/ledger.py` 只是它的可选实现，不能反过来成为能力来源。五条分发路径全部以 SKILL.md 为终点：
 
 | 路径 | 载体 |
 |------|------|
@@ -75,7 +75,7 @@ SKILL.md 要能原样塞进 Claude Code、桌面版、claude.ai、Codex、Cursor
 - **先读再写、绝不整份覆盖**——改期改原行、完成改状态、作废标作废
 - **与环境的知识类记忆分工**——环境自带的记忆（管项目知识、代码偏好那种）归它们，清单只管"用户答应、认下或要求盯着的事"；两边都碰得到同一件事时以清单为准
 
-`.gitignore` 排除 `work-companion.md`（旧机制的残留名）、`**/commitments.md` 及其 `.lock`／`.tmp.*`／`.bak` 产物——清单含个人工作数据，**永远不进仓库**，别"顺手"把某次真实落盘的清单当例子提交。
+`.gitignore` 排除 `work-companion/commitments.md`（旧机制的残留名）、`**/commitments.md` 及其 `.lock`／`.tmp.*`／`.bak` 产物——清单含个人工作数据，**永远不进仓库**，别"顺手"把某次真实落盘的清单当例子提交。
 
 ### 写这条提示词时最容易犯的错
 
@@ -130,12 +130,12 @@ SKILL.md 要能原样塞进 Claude Code、桌面版、claude.ai、Codex、Cursor
 
 **`v0.5.0`（2026-11-16）= 公开化。** 仓库转 public 后补 `LICENSE`（MIT），README 重写为面向公众版（去"私有"表述、加徽章、国际 12 + 国内 10 个 agent 的路径表、"这算不算 skill" 与"参与"两节），`install.sh`/`install.ps1` 的 target 从 3 个扩到 19 个，`--target all` 改为只装本机实际存在的 harness。**`SKILL.md` 一行未动**，这一版只改分发与文档。除 Claude Code 外，19 个目标都**未验加载**——写文档时别把它们说成"已验证"。
 
-**`v0.4.1`（2026-11-16）= 达尔文首次评估后的小修。** `SKILL.md` 76 → 79 行，只动三处：§四 表前新增「🔴 反问点」（日期歧义／多候选／定时缺时刻，同一问题只问一次）；定时信号放宽为「给出日期或时点」并禁止自己挑时刻（E4）；§三 清单路径去掉「如」，钉死为相对主目录的 `work-companion/commitments.md`，§五 补一行收尾句形状示例。9 维基线 83.5（dim8=8），两轮 paired 盲评均 3-0 keep。评估记录在 `TEST-RUN-2026-11-16-darwin.md`。
+**`v0.4.1`（2026-11-16）= 达尔文首次评估后的小修。** `SKILL.md` 76 → 79 行，只动三处：§四 表前新增「🔴 反问点」（日期歧义／多候选／定时缺时刻，同一问题只问一次）；定时信号放宽为「给出日期或时点」并禁止自己挑时刻（E4）；§三 清单路径去掉「如」，钉死为相对主目录的 `work-companion.md`，§五 补一行收尾句形状示例。9 维基线 83.5（dim8=8），两轮 paired 盲评均 3-0 keep。评估记录在 `TEST-RUN-2026-11-16-darwin.md`。
 
 **轻量版落地的那次提交（`1173b96`，2026-11-12）不是一次续作，是一次方向收缩。** v0.3.0 草案（提醒分三档并明说边界、到期提醒放回复第一句、静默改降频阶梯、陈条对账）**从未发版**，其中周度回顾、模式发现、情绪接应、阶段小结四类主动动作已整体删除；最终只留四个动作：**当场记下 / 收尾时末尾顺带一句 / 被问"我有什么没做的"时列全 / 用户明确要求才挂一次性定时**。228 行 → 72 行。
 
 - 仓库里**已无 `dev` 分支**（2026-11-13 复核：本地与远端都只剩 `main`）。`06b4e66`（v0.2.1）只活在历史里，别再按这句话去 `origin/dev` 找起点
-- 本机 `~/.claude/skills/work-companion/SKILL.md` 在 2026-11-13 与仓库版逐字节一致（当时值 `C0D490D4EEEBB332F31DEB0943C60C1FE70AB7B913F52023BD498396A3D7977C`，属 v0.3.1）。**v0.4.0 改完后该值已失效，需重装后重新比对**
+- 本机 `~/.claude/skills/work-companion-skill/SKILL.md` 在 2026-11-13 与仓库版逐字节一致（当时值 `C0D490D4EEEBB332F31DEB0943C60C1FE70AB7B913F52023BD498396A3D7977C`，属 v0.3.1）。**v0.4.0 改完后该值已失效，需重装后重新比对**
 - **四份文档已于 2026-11-12 全部对齐轻量版**：`CHANGELOG.md` 顶部节标题转正为 `[0.3.0]`、内容重写为「轻量转向」（v0.3.0 草案的逐条记录不保留，只留指向 `8fb3048`/`74d3c1f`）；`README.md` 能力表收到四个动作、删三档表、隐私节改为"主目录固定清单、跨项目共用一份、跨机不同步"；`COMPATIBILITY.md` 删掉能力分档与增强表，改为"不做能力分档"的决策行 + 8 步安装检查清单；`TESTING.md` 剧本重剪。2026-11-16 又按 v0.4.0 同步了一轮（README/COMPATIBILITY/TESTING/CLAUDE + 两处 JSON + `.gitignore`）；2026-11-17 在 0.5.0 基础上把 README 拆成中英双版，并加入 `assets/` 品牌资产。**以后改 `SKILL.md`，这几份（含 `README.en.md`）是第一顺位要跟着改的**——它们与实现脱节的代价，这两周已经付过一次
 
 **轻量版已过的验证**：2026-11-12 凌晨真实环境首验（结论只记在 `1173b96` 的提交信息里）验了清单真的落盘且五要素齐全、固定位置约定生效、日期歧义当场反问、定时唤起链路走通；同日另跑了一轮**模拟走查**（`TEST-RUN-2026-11-12.md`，7 个会话，2 个无产出），验了记录五字段、日期换算、落点、先读再写、降级口径与收尾那句。

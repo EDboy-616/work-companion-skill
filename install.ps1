@@ -1,8 +1,8 @@
 # Work Companion - one-line installer (Windows PowerShell)
 #
 # Usage:
-#   .\install.ps1                           Install to $HOME\.claude\skills\work-companion
-#   .\install.ps1 -Target codex             Install to $HOME\.codex\skills\work-companion
+#   .\install.ps1                           Install to $HOME\.claude\skills\work-companion-skill
+#   .\install.ps1 -Target codex             Install to $HOME\.codex\skills\work-companion-skill
 #   .\install.ps1 -Target all               Install to every harness present on this machine
 #   .\install.ps1 -Target codebuddy         China harnesses: lingma|qoder|qoder-cn|codebuddy|
 #                                           trae|trae-cn|qwen|iflow|minimax
@@ -13,7 +13,7 @@
 #   .\install.ps1 -WithScripts              Also install the optional ledger script
 #
 # Remote one-liner (repo must be public, or set $env:GITHUB_TOKEN):
-#   irm https://raw.githubusercontent.com/EDboy-616/work-companion/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/EDboy-616/work-companion-skill/main/install.ps1 | iex
 #
 # Messages are ASCII-only on purpose: Windows PowerShell 5.1 reads UTF-8
 # script files as ANSI, which would corrupt non-ASCII output.
@@ -32,9 +32,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Repo      = 'EDboy-616/work-companion'
+$Repo      = 'EDboy-616/work-companion-skill'
 $Branch    = 'main'
-$SkillName = 'work-companion'
+$SkillName = 'work-companion-skill'
 
 # -Dir implies the custom-directory target.
 if (-not [string]::IsNullOrWhiteSpace($Dir)) { $Target = 'dir' }

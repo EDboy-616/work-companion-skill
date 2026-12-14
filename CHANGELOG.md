@@ -24,7 +24,7 @@
 - **新增 `LICENSE`**：MIT，Copyright (c) 2026 EDboy-616。
 - **README 重写**：去掉所有"私有"表述；加 Agent Skills / MIT / harness / 版本四个徽章；新增「它刻意不做什么」表（把删掉的四类主动动作连同原因写清，避免被当成功能缺失）；安装方式重排为「npx 一条命令 → 本仓库脚本 → Claude Code 插件市场 → 手动复制」，手动复制给出**国际 12 个 + 国内 10 个** agent 的全局路径表；新增「这算不算 skill」小节，正面回答它符合 [Agent Skills 规范](https://agentskills.io/specification)；新增「参与」小节（Discussion / Issue / 改代码的循环）；研发文档改为带说明的表格，标明它们为什么留在仓库里。
 - **`install.sh` / `install.ps1` 扩到 19 个目标**：国际 `claude-code codex cursor gemini opencode copilot windsurf agents kiro openclaw`，国内 `lingma qoder qoder-cn codebuddy trae trae-cn qwen iflow minimax`。`--target all` 改为**只装到本机确实存在的 harness**（父目录存在才算），一个都没检测到时明确报错退出，而不是静默装到默认位置。
-- **`COMPATIBILITY.md`** 适配表重写：按国际/国内分组，明确标注"除 Claude Code 外均未逐个实测"，并给出通用验证判据（该 agent 的「设置 → 技能」里能否列出 `work-companion`）。
+- **`COMPATIBILITY.md`** 适配表重写：按国际/国内分组，明确标注"除 Claude Code 外均未逐个实测"，并给出通用验证判据（该 agent 的「设置 → 技能」里能否列出 `work-companion-skill`）。
 
 ### 验证
 
@@ -60,7 +60,7 @@
 
 ### 同步
 
-`README.md`（能力表定时行、清单路径、文件树）、`COMPATIBILITY.md`（路径固定决策行）、`TESTING.md`（79 行 + E4）、`CLAUDE.md`（v0.4.1 状态）、两处 JSON 版本号；新增 `skills/work-companion/test-prompts.json`。
+`README.md`（能力表定时行、清单路径、文件树）、`COMPATIBILITY.md`（路径固定决策行）、`TESTING.md`（79 行 + E4）、`CLAUDE.md`（v0.4.1 状态）、两处 JSON 版本号；新增 `skills/work-companion-skill/test-prompts.json`。
 
 ## [0.4.0] - 2026-11-16
 
@@ -77,7 +77,7 @@ v0.3.1 之后仍有两类局限：产品只认"用户答应别人的事"，自�
 - **状态扩为五种**：未完成／已完成／已作废／等待对方／待跟进。等待对方是球在对方手里，待跟进是轮到用户开口；等待对方到期未回复不改盘，收尾时可以问一句"要不要问一下"。
 - **收尾只认明确收尾词**：`先这样`／`收工`／`就这样`／`今天到这`／`先到这`／`没别的了`。纯闲聊、纯问答、录入轮、状态变更轮一律不算。这是刻意用低召回换零误触。
 - **取消条目编号**：用内容片段定位，消除"撞号"来源；记录只追加，改／删前重读、只替换目标行，绝不把旧快照整份写回。
-- **可选脚本**：新增 `skills/work-companion/scripts/ledger.py`，Python 3 标准库单文件，支持 `query/list/add/update/validate/due/self-test`；文件锁 + 原子替换 + 只改匹配行；字段标签同时接受 SKILL 的 `记录日/到期日/提醒历史` 与旧短名 `记录/到期/提醒`。SKILL.md 仍是唯一真相，看不到脚本就不找、不探测。
+- **可选脚本**：新增 `skills/work-companion-skill/scripts/ledger.py`，Python 3 标准库单文件，支持 `query/list/add/update/validate/due/self-test`；文件锁 + 原子替换 + 只改匹配行；字段标签同时接受 SKILL 的 `记录日/到期日/提醒历史` 与旧短名 `记录/到期/提醒`。SKILL.md 仍是唯一真相，看不到脚本就不找、不探测。
 - **安装脚本**：`install.sh` 新增 `--with-scripts`，`install.ps1` 新增 `-WithScripts`；脚本选装，失败不阻断 SKILL.md 安装。
 - **文档**：README/COMPATIBILITY/TESTING 同步五状态、三类记录、收尾白名单与可选脚本；TESTING 新增 H/I/J/K/W 五组。
 

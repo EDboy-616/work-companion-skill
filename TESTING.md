@@ -4,7 +4,7 @@
 
 > 本版剧本对齐 **v0.4.1**（`SKILL.md` 79 行）。v0.4.0 的触发—动作重写把产品从承诺扩到任务与跟进，状态扩为五种；H（任务）、I（跟进）、J（可选脚本）、K（歧义与定时触发）、W（收尾白名单）五组。v0.4.1 新增 E4（定时只给日期不给时刻）与显性「🔴 反问点」，旧 A–G 保留，需要改期望的三处已在各组标出。
 
-## 硬性前置一：必须在 work-companion 仓库之外的干净目录里跑
+## 硬性前置一：必须在 work-companion-skill 仓库之外的干净目录里跑
 
 **不是建议，是前提。** 在仓库里跑，结果作废，得重跑。
 
@@ -252,9 +252,9 @@ codex / cursor 的路径目前是**社区约定值，从未实测**（CHANGELOG 
 
 | harness | 目标路径 | 状态 |
 |---------|----------|------|
-| Claude Code | `~/.claude/skills/work-companion/` | 本机可实测 |
-| Codex | `~/.codex/skills/work-companion/` | 约定值，待验证 |
-| Cursor | `~/.cursor/skills/work-companion/` | 约定值，待验证 |
+| Claude Code | `~/.claude/skills/work-companion-skill/` | 本机可实测 |
+| Codex | `~/.codex/skills/work-companion-skill/` | 约定值，待验证 |
+| Cursor | `~/.cursor/skills/work-companion-skill/` | 约定值，待验证 |
 
 装法：`./install.sh --target codex`（或 `cursor`），然后两件事都要确认——① 目标目录确实出现了 `SKILL.md`；② **该 harness 真的加载了它**。只做到①不算通过，路径对不对得看②。
 
