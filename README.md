@@ -1,16 +1,27 @@
-<p align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <img src="assets/banner-light.svg" alt="Work Companion — the quiet commitment tracker for AI agents" width="100%">
   </picture>
-</p>
+</h1>
 
 <p align="center">
-  <a href="README.en.md" title="Read in English"><img src="assets/badge-en-muted.svg" alt="English" height="26"></a>
+  <a href="#它解决什么"><strong>它解决什么</strong></a>　·　<a href="#它刻意不做什么">边界</a>　·　<a href="#四个动作">四个动作</a>　·　<a href="#装到你的-agent-里">安装</a>　·　<a href="#清单存在哪">清单</a>　·　<a href="#跨-harness-兼容">兼容性</a>　·　<a href="#仓库结构">技术文档</a>
+</p>
+
+**work-companion** 只做一件事：**别让你答应过的事被忘掉**。只在四个时刻开口：录入、被问、明确收尾、定时到点。
+
+它是一段**纯提示词**——一份 `SKILL.md`，装进任何支持 [Agent Skills 规范](https://agentskills.io/specification) 的 agent 就能用。没有服务端、不联网、不收集任何数据。清单落在你自己的机器上，跨项目共用一份，跨电脑不同步。
+
+<p align="center">
+  <code>Agent Skills 规范</code>　<code>纯提示词</code>　<code>19 个安装目标</code>　<code>零联网</code>　<code>数据留本机</code>
+</p>
+
+**v0.5.0 更新**　中英双语 README；清单路径固定为 `work-companion/commitments.md`，先读再写、绝不整份覆盖，第一次写入时告知完整路径。
+
+<p align="center">
+  <a href="README.en.md"><img src="assets/badge-en-muted.svg" alt="English" height="26"></a>
   <img src="assets/badge-zh.svg" alt="简体中文（当前语言）" height="26">
-</p>
-
-<p align="center">
   <a href="CHANGELOG.md"><img src="assets/badge-version.svg" alt="version v0.5.0" height="26"></a>
   <img src="assets/badge-core.svg" alt="core: prompt-only" height="26">
   <img src="assets/badge-harness.svg" alt="harness: Agent Skills, 19 install targets" height="26">
@@ -19,12 +30,6 @@
   <img src="assets/badge-scripts.svg" alt="scripts: optional · Python 3" height="26">
   <img src="assets/badge-privacy.svg" alt="data stays on your machine" height="26">
 </p>
-
-> 一个 Agent Skill：**别让你答应过的事被忘掉。**
-> 记下你亲口说的承诺、自己的任务，和你明确要求盯的跟进；你问起时列全，你说收工时顺带提一句。
-> 不催、不打断、不替你规划、不擅自定时。
-
-它是一段**纯提示词**——一份 `SKILL.md`，装进任何支持 [Agent Skills 规范](https://agentskills.io/specification) 的 agent 就能用。没有服务端、不联网、不收集任何数据。
 
 ---
 
@@ -228,10 +233,14 @@ README.md / README.en.md # 中文 / English
 | [TEST-RUN-*.md](.) | 历次真实试跑与评估记录 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更 |
 
+---
+
 ## License
 
 [MIT](LICENSE) © 2026 EDboy-616
 
 随意使用、修改、分发、商用，保留版权声明即可。
 
-<p align="center"><sub><a href="README.en.md">English</a> · 简体中文</sub></p>
+<p align="center">
+  <strong>work-companion-skill</strong>　 ·　 v0.5.0　 ·　 <code>prompt-only</code>　 ·　 <a href="README.en.md">English</a>　 ·　 <a href="#它解决什么">返回顶部 ↑</a>
+</p>
